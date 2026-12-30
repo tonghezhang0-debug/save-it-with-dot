@@ -1,6 +1,0 @@
-CREATE TABLE IF NOT EXISTS accounts(owner TEXT PRIMARY KEY, peer TEXT UNIQUE, pairing TEXT UNIQUE, expires INTEGER);
-CREATE TABLE IF NOT EXISTS devices(token TEXT PRIMARY KEY, owner TEXT REFERENCES accounts(owner) ON DELETE CASCADE, code TEXT UNIQUE, expires INTEGER);
-CREATE TABLE IF NOT EXISTS events(owner TEXT REFERENCES accounts(owner) ON DELETE CASCADE, mid TEXT, at INTEGER, created INTEGER, kind TEXT, payload TEXT, PRIMARY KEY(owner,mid));
-CREATE INDEX IF NOT EXISTS timeline ON events(owner,at);
-CREATE TABLE IF NOT EXISTS reader_checks(device TEXT PRIMARY KEY REFERENCES devices(token) ON DELETE CASCADE, checked INTEGER NOT NULL);
-CREATE TABLE IF NOT EXISTS reader_receipts(device TEXT REFERENCES devices(token) ON DELETE CASCADE, revision TEXT, PRIMARY KEY(device,revision));
