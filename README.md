@@ -1,4 +1,4 @@
-# Save It With Dot | Plugin v1.1.0
+# Save It With Dot | Plugin v1.2.0
 
 Send an Instagram reel to [@saveitwithdot](https://www.instagram.com/saveitwithdot/) with an optional note. The plugin connects your private library to Dot through the hosted Cloudflare service. Live delivery uses the `reel.saved` event without Gmail or scheduled checks.
 
@@ -12,7 +12,7 @@ Send an Instagram reel to [@saveitwithdot](https://www.instagram.com/saveitwithd
 
 ## What Dot can see
 
-Dot can retrieve up to ten recent saves and use the available links, captions and notes. It cannot watch the video through this plugin. To stop live delivery, pause the event task in Dot or disconnect the plugin.
+Dot can search captions and personal notes, browse older saves, and use the available links, captions and notes. It cannot watch the video through this plugin. To stop live delivery, pause the event task in Dot or disconnect the plugin.
 
 ## Source
 

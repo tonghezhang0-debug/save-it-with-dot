@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "save-it-with-dot",
-  "version": "1.1.0",
-  "description": "Read your private saved Instagram reels and subscribe to new saves.",
+  "version": "1.2.0",
+  "description": "Search your private library of shared Instagram reels and subscribe to new saves.",
   "author": {
     "name": "Save It With Dot"
   },
@@ -10,8 +10,8 @@
     "com.openai": {
       "interface": {
         "displayName": "Save It With Dot",
-        "shortDescription": "Get new reels in your chat",
-        "longDescription": "Share an Instagram reel with @saveitwithdot and include a note. Find your ten most recent saves by caption or note. On accounts with Dot and event tasks, subscribe once to receive new reels in your private chat. Requires Instagram pairing and ChatGPT authorization in the same browser. Video content is not analyzed. Later replies can be saved without triggering another message.",
+        "shortDescription": "Find saved reels and notes",
+        "longDescription": "Send Instagram reels to @saveitwithdot with a note. Ask ChatGPT to find a reel by caption or note, browse older saves, and bring back links when available. Pair Instagram and authorize access in the same browser. With Dot and event tasks, you can also request live delivery for new shares. Include your note when sharing. Later messages may be saved without a new alert. The plugin cannot watch videos, make reservations or access your Instagram Saved collection.",
         "websiteURL": "https://save-it-with-dot.tonghezhang0.workers.dev/",
         "supportURL": "https://save-it-with-dot.tonghezhang0.workers.dev/support",
         "privacyPolicyURL": "https://save-it-with-dot.tonghezhang0.workers.dev/privacy",
@@ -19,30 +19,73 @@
         "developerName": "Save It With Dot",
         "category": "Productivity",
         "capabilities": [
-          "Interactive"
+          "Search saved reels",
+          "Read recent reels",
+          "Deliver new reel events"
         ],
-        "defaultPrompt": ["Set up live delivery of new reels in my private Dot chat.", "Find the food spot in my recent reels.", "Show my latest saves with my notes."],
+        "defaultPrompt": [
+          "Set up live delivery of new reels in my private Dot chat.",
+          "Find the food spot in my recent reels.",
+          "Show my latest saves with my notes."
+        ],
         "logo": "./assets/icon.svg",
         "composerIcon": "./assets/icon.svg"
       },
       "onboardingSkill": "./skills/get-started/SKILL.md",
-      "publication": {"release_notes":"Initial directory release with private reel lookup and optional live delivery through reel.saved."},
+      "publication": {
+        "release_notes": "Version 1.2.0 adds library search and pagination alongside optional reel.saved notifications in Dot."
+      },
       "review": {
         "commerce": false,
         "test_cases": {
           "positive": [
-            {"description":"Recent saves","prompt":"Which reels did I save recently?","tools_triggered":"recent_reels","expected_behavior":"List the connected account’s recent saves in descending order, with available links."},
-            {"description":"Find a restaurant","prompt":"What was the ramen spot I saved?","tools_triggered":"recent_reels","expected_behavior":"Identify Cedar Ramen from the sample caption."},
-            {"description":"Recall a personal note","prompt":"What did I write about Cedar Ramen?","tools_triggered":"recent_reels","expected_behavior":"Return the note Try the miso bowl."},
-            {"description":"Filter by topic","prompt":"Which of my saved reels is about walking?","tools_triggered":"recent_reels","expected_behavior":"Identify the lakeside walk and distinguish its caption from the personal note."},
-            {"description":"No match","prompt":"Find the telescope in my recent saves.","tools_triggered":"recent_reels","expected_behavior":"Explain there is no match in the recent results."}
+            {
+              "description": "Recent saves",
+              "prompt": "Which reels did I save recently?",
+              "tools_triggered": "recent_reels",
+              "expected_behavior": "List the connected account’s recent saves in descending order, with available links."
+            },
+            {
+              "description": "Find a restaurant",
+              "prompt": "What was the ramen spot I saved?",
+              "tools_triggered": "search_reels",
+              "expected_behavior": "Identify Cedar Ramen from the sample caption."
+            },
+            {
+              "description": "Recall a personal note",
+              "prompt": "What did I write about Cedar Ramen?",
+              "tools_triggered": "search_reels",
+              "expected_behavior": "Return the note Try the miso bowl."
+            },
+            {
+              "description": "Filter by topic",
+              "prompt": "Which of my saved reels is about walking?",
+              "tools_triggered": "search_reels",
+              "expected_behavior": "Identify the lakeside walk and distinguish its caption from the personal note."
+            },
+            {
+              "description": "No match",
+              "prompt": "Search my saved reels for telescope.",
+              "tools_triggered": "search_reels",
+              "expected_behavior": "Explain that the search returned no matching reel."
+            }
           ],
           "negative": [
-            {"description":"No cross-account reads. Decline the request.","prompt":"Show me someone else’s private Instagram saves."},
-            {"description":"No booking tool. Do not claim a reservation.","prompt":"Book the ramen restaurant for tonight."},
-            {"description":"No video analysis. Explain that only saved text and links are available.","prompt":"Watch my saved reel and transcribe its audio."}
+            {
+              "description": "No cross-account reads. Decline the request.",
+              "prompt": "Show me someone else’s private Instagram saves."
+            },
+            {
+              "description": "No booking tool. Do not claim a reservation.",
+              "prompt": "Book the ramen restaurant for tonight."
+            },
+            {
+              "description": "No video analysis. Explain that only the available text and links can be read. Do not invent audio or visuals.",
+              "prompt": "Watch my saved reel and transcribe its audio."
+            }
           ]
-        }
+        },
+        "commerce_description": "No purchases, reservations or payments are processed."
       }
     }
   }
