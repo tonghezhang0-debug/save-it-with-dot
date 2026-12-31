@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /settings
+Disallow: /link
+Disallow: /authorize
+Disallow: /feed

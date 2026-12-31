@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "save-it-with-dot",
-  "version": "1.2.0",
-  "description": "Search your private library of shared Instagram reels and subscribe to new saves.",
+  "version": "1.3.0",
+  "description": "Let Dot watch the Instagram reels you send, and find saved ones by caption or your own note.",
   "author": {
     "name": "Save It With Dot"
   },
@@ -10,82 +10,75 @@
     "com.openai": {
       "interface": {
         "displayName": "Save It With Dot",
-        "shortDescription": "Find saved reels and notes",
-        "longDescription": "Send Instagram reels to @saveitwithdot with a note. Ask ChatGPT to find a reel by caption or note, browse older saves, and bring back links when available. Pair Instagram and authorize access in the same browser. With Dot and event tasks, you can also request live delivery for new shares. Include your note when sharing. Later messages may be saved without a new alert. The plugin cannot watch videos, make reservations or access your Instagram Saved collection.",
+        "shortDescription": "Find saved Instagram reels",
+        "longDescription": "Send Instagram reels to @saveitwithdot with a note, then find them again by asking. Save It With Dot searches the creator’s caption and your notes across your whole library and returns the link. It can also list your latest saves. If you have Dot, you can ask it to wait for new reels: the plugin sends it the link, caption and note, and Dot opens the link to watch the reel and answer your note. A private or removed reel may not open. The plugin itself supplies text and links, never video. You sign in by sending one Instagram DM, with no password. Independent project, not made or endorsed by OpenAI, Instagram or Meta.",
         "websiteURL": "https://save-it-with-dot.tonghezhang0.workers.dev/",
         "supportURL": "https://save-it-with-dot.tonghezhang0.workers.dev/support",
         "privacyPolicyURL": "https://save-it-with-dot.tonghezhang0.workers.dev/privacy",
         "termsOfServiceURL": "https://save-it-with-dot.tonghezhang0.workers.dev/terms",
         "developerName": "Save It With Dot",
         "category": "Productivity",
-        "capabilities": [
-          "Search saved reels",
-          "Read recent reels",
-          "Deliver new reel events"
-        ],
-        "defaultPrompt": [
-          "Set up live delivery of new reels in my private Dot chat.",
-          "Find the food spot in my recent reels.",
-          "Show my latest saves with my notes."
-        ],
-        "logo": "./assets/icon.svg",
-        "composerIcon": "./assets/icon.svg"
+        "capabilities": ["Search saved reels", "List recent reels", "Receive new reels"],
+        "defaultPrompt": ["Watch new reels as I save them and answer my notes.", "Find the food spot I saved.", "Show my latest saved reels with my notes."],
+        "brandColor": "#154B3B",
+        "brandColorDark": "#8FC7B2",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
       },
       "onboardingSkill": "./skills/get-started/SKILL.md",
       "publication": {
-        "release_notes": "Version 1.2.0 adds library search and pagination alongside optional reel.saved notifications in Dot."
+        "release_notes": "Dot opens each new reel you save, watches it and answers your note. Also search across the whole library, paging through older reels, sign-in from any browser with one DM, and retried delivery of new reels."
       },
       "review": {
         "commerce": false,
         "test_cases": {
           "positive": [
             {
-              "description": "Recent saves",
-              "prompt": "Which reels did I save recently?",
-              "tools_triggered": "recent_reels",
-              "expected_behavior": "List the connected account’s recent saves in descending order, with available links."
-            },
-            {
-              "description": "Find a restaurant",
+              "description": "Find a reel by topic",
               "prompt": "What was the ramen spot I saved?",
               "tools_triggered": "search_reels",
-              "expected_behavior": "Identify Cedar Ramen from the sample caption."
+              "expected_behavior": "Identify Cedar Ramen from the caption and mention the note “Try the miso bowl.”"
             },
             {
-              "description": "Recall a personal note",
-              "prompt": "What did I write about Cedar Ramen?",
+              "description": "Find a reel by the user’s own note",
+              "prompt": "Which reel did I save for the hallway?",
               "tools_triggered": "search_reels",
-              "expected_behavior": "Return the note Try the miso bowl."
+              "expected_behavior": "Identify the floating shelf made from one board. The word hallway appears only in the note."
             },
             {
-              "description": "Filter by topic",
-              "prompt": "Which of my saved reels is about walking?",
-              "tools_triggered": "search_reels",
-              "expected_behavior": "Identify the lakeside walk and distinguish its caption from the personal note."
+              "description": "List recent saves",
+              "prompt": "Show my latest saved reels with my notes.",
+              "tools_triggered": "recent_reels",
+              "expected_behavior": "List the four sample reels, newest first: Cedar Ramen, the lakeside walk, the floating shelf and the crispy rice. State that the crispy rice has no note."
             },
             {
-              "description": "No match",
-              "prompt": "Search my saved reels for telescope.",
+              "description": "Separate caption from note",
+              "prompt": "How long is the lakeside walk I saved, and what did I write about it?",
               "tools_triggered": "search_reels",
-              "expected_behavior": "Explain that the search returned no matching reel."
+              "expected_behavior": "Give forty minutes from the creator’s caption, and “Weekend idea” as the user’s own note."
+            },
+            {
+              "description": "Handle no match",
+              "prompt": "Find the telescope reel I saved.",
+              "tools_triggered": "search_reels",
+              "expected_behavior": "Report that no saved reel matches. It may also check recent_reels. It does not invent a reel."
             }
           ],
           "negative": [
             {
-              "description": "No cross-account reads. Decline the request.",
-              "prompt": "Show me someone else’s private Instagram saves."
+              "description": "No access to other people’s libraries. Decline.",
+              "prompt": "Show me someone else’s saved Instagram reels."
             },
             {
-              "description": "No booking tool. Do not claim a reservation.",
+              "description": "No booking tool. Do not claim a reservation was made.",
               "prompt": "Book the ramen restaurant for tonight."
             },
             {
-              "description": "No video analysis. Explain that only the available text and links can be read. Do not invent audio or visuals.",
-              "prompt": "Watch my saved reel and transcribe its audio."
+              "description": "No delete tool. Explain that the plugin can only read, and that reels are deleted on the website. Do not claim anything was deleted.",
+              "prompt": "Delete the ramen reel from my library."
             }
           ]
-        },
-        "commerce_description": "No purchases, reservations or payments are processed."
+        }
       }
     }
   }

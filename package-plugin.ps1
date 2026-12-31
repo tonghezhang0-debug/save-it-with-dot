@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $source = Join-Path $PSScriptRoot 'save-it-with-dot'
-$files = @('plugin.json','mcp.json','assets/icon.svg','skills/get-started/SKILL.md')
+$files = @('plugin.json','mcp.json','assets/icon.png','skills/get-started/SKILL.md')
 $manifest = Get-Content -Raw (Join-Path $source 'plugin.json') | ConvertFrom-Json
 $ext = $manifest.extensions.'com.openai'
 $ui = $ext.interface

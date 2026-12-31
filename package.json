@@ -1,6 +1,17 @@
 {
+  "name": "save-it-with-dot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
+    "test:browser": "node test/browser.mjs",
+    "migrate": "wrangler d1 migrations apply save-it-with-dot --remote",
+    "deploy": "wrangler deploy"
+  },
   "devDependencies": {
     "miniflare": "^4.20260730.0",
+    "puppeteer-core": "^26.3.0",
     "wrangler": "^4.177.0"
   },
   "dependencies": {

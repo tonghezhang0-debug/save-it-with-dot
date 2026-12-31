@@ -1,10 +1,12 @@
 name = "save-it-with-dot"
-main = "chatgpt-worker/main.mjs"
-no_bundle = true
+main = "main.mjs"
 compatibility_date = "2026-01-01"
 compatibility_flags = ["nodejs_compat","global_fetch_strictly_public"]
 workers_dev = true
 preview_urls = false
+
+[assets]
+directory = "./public"
 
 [triggers]
 crons = ["*/5 * * * *"]
@@ -16,6 +18,7 @@ IG_ID = "17841471336046317"
 binding = "DB"
 database_name = "save-it-with-dot"
 database_id = "6b11a911-8c25-406b-82cb-458bc191c218"
+migrations_dir = "migrations"
 
 [[ratelimits]]
 name = "PAIR_LIMIT"
